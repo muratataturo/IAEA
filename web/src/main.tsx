@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { ExampleLink } from './creative/ExampleLink'
 import {
   Sparkles,
   BookOpen,
@@ -152,6 +153,7 @@ function App() {
                 Creative <b>Mode</b>
               </span>
             </a>
+            <ExampleLink lang={lang} />
           </nav>
           <Tools
             t={t}

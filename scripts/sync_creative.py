@@ -21,6 +21,8 @@ def main():
         parser.error("Target must be the AircraftPlot project root")
     pairs = [
         ("CREATIVE.md", "CREATIVE.md"),
+        ("examples", "examples"),
+        ("web/tests/examples.spec.ts", "web/tests/examples.spec.ts"),
         ("iaea/creative", "aircraftplot/creative"),
         ("web/src/creative", "web/src/creative"),
         ("scripts/creative_web.py", "scripts/creative_web.py"),

@@ -2,6 +2,8 @@
 
 [**Creative Mode で性能を比較する**](https://muratataturo.github.io/IAEA/?creative=box&lang=ja) · [巡航性能を試す](https://muratataturo.github.io/IAEA/?lang=ja) · [標準大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere) · [English app](https://muratataturo.github.io/IAEA/?lang=en) · [Python release](https://github.com/muratataturo/IAEA/releases/latest)
 
+[**Examples · Creative Modeで試してほしい5つの設計**](https://muratataturo.github.io/IAEA/examples/?lang=ja) · [設計ファイルと出典](examples/) · [English examples](https://muratataturo.github.io/IAEA/examples/?lang=en)
+
 [機体データ一覧](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=data) · [文献検索](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=papers) · [使い方と計算式](CREATIVE.md) · [全件の設計・試算](https://github.com/muratataturo/IAEA/releases/download/v1.1.0/aircraft-atlas-1.1.0.zip) · [全件の3Dモデル](https://github.com/muratataturo/AircraftPlot/releases/download/v1.1.0/aircraft-models-1.1.0.zip)
 
 [![ボックス翼を編集し、翼構造質量と巡航性能を比較する画面](web/public/creative.jpg)](https://muratataturo.github.io/IAEA/?creative=box&lang=ja)

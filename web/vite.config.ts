@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync } from 'node:fs'
 
 export default defineConfig({
   base: './',
+  build: { rolldownOptions: { input: { index: 'index.html', examples: 'examples/index.html' } } },
   plugins: [
     {
       name: 'include-open-source-licenses',
