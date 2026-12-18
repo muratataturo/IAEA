@@ -1,0 +1,63 @@
+"""Publish a versioned source snapshot of Creative Mode into AircraftPlot.
+
+Both Vite builds, wheels and tests must work from an isolated checkout.
+Only the named modules are shared. The application-specific host components
+and 3D renderer are maintained independently.
+"""
+
+import argparse
+import shutil
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("target", type=Path)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    src = Path(__file__).resolve().parents[1]
+    dest = args.target.resolve()
+    if not (dest / "aircraftplot/mesh.py").is_file():
+        parser.error("Target must be the AircraftPlot project root")
+    pairs = [
+        ("CREATIVE.md", "CREATIVE.md"),
+        ("iaea/creative", "aircraftplot/creative"),
+        ("web/src/creative", "web/src/creative"),
+        ("scripts/creative_web.py", "scripts/creative_web.py"),
+        ("scripts/sources/OpenAP-data.zip", "scripts/sources/OpenAP-data.zip"),
+        ("scripts/sources/Hirsch-2022.xlsx", "scripts/sources/Hirsch-2022.xlsx"),
+        ("scripts/sources/literature.py", "scripts/sources/literature.py"),
+        ("scripts/sources/normalize.py", "scripts/sources/normalize.py"),
+        ("scripts/sources/wikimedia.py", "scripts/sources/wikimedia.py"),
+        ("scripts/sources/README.md", "scripts/sources/README.md"),
+        ("web/tests/creative.spec.ts", "web/tests/creative.spec.ts"),
+        ("tests/test_creative.py", "tests/test_creative.py"),
+    ]
+    diffs = []
+    for origin, snapshot in pairs:
+        source = src / origin
+        if not source.exists():
+            if args.check:
+                diffs.append(origin)
+            continue
+        files = [source] if source.is_file() else sorted(source.rglob("*"))
+        for p in files:
+            if not p.is_file() or "__pycache__" in p.parts or p.name.startswith("."):
+                continue
+            output = (
+                dest / snapshot if source.is_file() else dest / snapshot / p.relative_to(source)
+            )
+            if output.is_file() and output.read_bytes() == p.read_bytes():
+                continue
+            if args.check:
+                diffs.append(str(output.relative_to(dest)))
+            else:
+                output.parent.mkdir(exist_ok=True, parents=True)
+                shutil.copyfile(p, output)
+    if diffs:
+        parser.error("Snapshot differs: " + ", ".join(diffs))
+    print("Shared Creative Mode snapshot is current.")
+
+
+if __name__ == "__main__":
+    main()

@@ -4,9 +4,10 @@ import json
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from iaea import Cruise, evaluate
+from iaea import Cruise, creative, evaluate
 from iaea.atmosphere import GAMMA, GAS, GRAVITY, LAYERS, RADIUS
 from iaea.cruise import LIMITS
+from scripts.creative_web import build
 
 root = Path(__file__).resolve().parents[1] / "web/src/generated"
 root.mkdir(parents=True, exist_ok=True)
@@ -38,3 +39,5 @@ cases = [
     ),
 ]
 (root / "expected.json").write_text(json.dumps([evaluate(c).row() for c in cases], indent=2))
+
+build(creative)

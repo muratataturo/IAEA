@@ -13,8 +13,10 @@ import {
   Plane,
   RotateCcw,
   SlidersHorizontal,
+  Sparkles,
   Wind,
 } from 'lucide-react'
+import { transfer } from './creative/transfer'
 import { Chart } from './Chart'
 import { Field, type Translator } from './common'
 import {
@@ -91,6 +93,17 @@ export function Lab({ c, set, lang, t, axis, vary, base, pin, info, toAir }: Pro
     )
   }
   const plot = aircraftLink(c, lang)
+  const inputs = (a: Case) => ({
+    mass: a.mass_kg,
+    area: a.area_m2,
+    span: a.span_m,
+    speed: calculate(a).true_airspeed_m_s,
+    alt: a.altitude_m,
+    engines: a.engines,
+    e: a.efficiency,
+    cd0: a.cd0,
+  })
+  const extend = transfer(lang, 'jet', inputs(c), base ? inputs(base) : undefined)
   const mach = axis === 'mach'
   const best = calculate({ ...c, mach: +result.min_drag_mach.toFixed(3) })
   const stats = [
@@ -174,6 +187,11 @@ export function Lab({ c, set, lang, t, axis, vary, base, pin, info, toAir }: Pro
             {plot.matches
               ? t('この翼をAircraftPlotで見る', 'View wing in AircraftPlot')
               : t('AircraftPlotを開く', 'Open AircraftPlot')}
+            <ArrowUpRight />
+          </a>
+          <a href={extend} className="creative-extend" target="_blank" rel="noreferrer">
+            <Sparkles />
+            {t('この条件で自由設計', 'Use this case in Creative Mode')}
             <ArrowUpRight />
           </a>
         </details>

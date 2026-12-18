@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  Sparkles,
   BookOpen,
   ChartSpline,
   Cloud,
@@ -140,6 +141,17 @@ function App() {
               <Cloud />
               {t('標準大気', 'Atmosphere')}
             </button>
+            <a
+              href={'./?creative=box&lang=' + lang}
+              className="creative-link"
+              title="Creative Mode"
+              aria-label="Creative Mode"
+            >
+              <Sparkles />
+              <span>
+                Creative <b>Mode</b>
+              </span>
+            </a>
           </nav>
           <Tools
             t={t}
@@ -227,4 +239,19 @@ function App() {
     </>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+const Creative = lazy(() => import('./creative/Workbench'))
+createRoot(document.getElementById('root')!).render(
+  new URLSearchParams(location.search).has('creative') ? (
+    <Suspense
+      fallback={
+        <div className="cr-start" role="status">
+          Creative Mode…
+        </div>
+      }
+    >
+      <Creative />
+    </Suspense>
+  ) : (
+    <App />
+  ),
+)

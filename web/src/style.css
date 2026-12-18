@@ -1069,3 +1069,131 @@ footer svg.lucide {
     flex-wrap: wrap;
   }
 }
+
+.creative-link {
+  align-self: center;
+  display: inline-flex;
+  gap: 7px;
+  height: 35px;
+  border-radius: 8px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--hover);
+  background: var(--tint);
+}
+.creative-link:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.creative-link b {
+  font-weight: inherit;
+}
+.creative-link svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.cr-start {
+  min-height: 85dvh;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-weight: 630;
+}
+@media (max-width: 1170px) {
+  .creative-link {
+    font-size: 12px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .creative-link b {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .creative-link {
+    font-size: 12px;
+  }
+}
+@media (max-width: 410px) {
+  .creative-link {
+    font-size: 11px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .creative-link svg.lucide {
+    width: 14px;
+  }
+}
+@media (min-width: 681px) and (max-width: 1100px) {
+  .nav {
+    gap: 19px;
+  }
+  .nav nav {
+    gap: 16px;
+  }
+  .nav .github span {
+    display: none;
+  }
+}
+@media (min-width: 681px) and (max-width: 925px) {
+  .nav .github,
+  .nav .toolbar-divider,
+  .nav .export span,
+  .nav .export svg:last-child {
+    display: none;
+  }
+  .nav nav {
+    gap: 12px;
+  }
+  .nav nav button {
+    gap: 4px;
+  }
+  .nav {
+    gap: 14px;
+  }
+  .nav .export {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 680px) {
+  .creative-link {
+    flex: 1;
+    padding: 0 4px;
+    height: 32px;
+  }
+}
+@media (max-width: 430px) {
+  .nav nav button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .nav nav svg.lucide {
+    width: 15px;
+  }
+}
+@media (max-width: 355px) {
+  .nav nav button svg {
+    display: none;
+  }
+}
+.creative-extend {
+  width: 100%;
+  border-radius: 8px;
+  padding: 9px 7px;
+  gap: 6px;
+  font-size: 12px;
+  white-space: normal;
+  line-height: 1.45;
+  color: var(--accent);
+  background: var(--tint);
+}
+.creative-extend svg.lucide {
+  width: 15px;
+  height: 15px;
+}
+.creative-extend:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.cross + .creative-extend {
+  margin-top: 12px;
+}

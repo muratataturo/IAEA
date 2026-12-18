@@ -1,6 +1,18 @@
 # IAEA · Cruise Performance Lab
 
-[**巡航性能を試す**](https://muratataturo.github.io/IAEA/?lang=ja) · [標準大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere) · [English app](https://muratataturo.github.io/IAEA/?lang=en) · [Python release](https://github.com/muratataturo/IAEA/releases/latest)
+[**Creative Mode で性能を比較する**](https://muratataturo.github.io/IAEA/?creative=box&lang=ja) · [巡航性能を試す](https://muratataturo.github.io/IAEA/?lang=ja) · [標準大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere) · [English app](https://muratataturo.github.io/IAEA/?lang=en) · [Python release](https://github.com/muratataturo/IAEA/releases/latest)
+
+[機体データ一覧](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=data) · [文献検索](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=papers) · [使い方と計算式](CREATIVE.md) · [全件の設計・試算](https://github.com/muratataturo/IAEA/releases/download/v1.1.0/aircraft-atlas-1.1.0.zip) · [全件の3Dモデル](https://github.com/muratataturo/AircraftPlot/releases/download/v1.1.0/aircraft-models-1.1.0.zip)
+
+[![ボックス翼を編集し、翼構造質量と巡航性能を比較する画面](web/public/creative.jpg)](https://muratataturo.github.io/IAEA/?creative=box&lang=ja)
+
+[ボックス翼の600案](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=explore)から始めます。翼幅と揚抗比の条件を入れた[4案の比較](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=explore&cap=24.05&goal=15)や、[電動垂直離着陸機のホバーと巡航](https://muratataturo.github.io/IAEA/?creative=evlift&lang=ja&show=performance)も試せます。標準の巡航画面から「この条件で自由設計」を押すと入力値と固定した比較条件を引き継ぎます。
+
+公開諸元12,242件、研究例18件、基本形状28件を収録。資料の重複、派生型、試作・計画機を含みます。文献索引の1,304件はDOIと書誌情報で、数値を検討した研究例は別に用意しています。実機の完全な再現、製造、運航、安全判断には使えません。
+
+[Creative Mode in English](https://muratataturo.github.io/IAEA/?creative=box&lang=en) supports parametric concept studies, comparison, and links between the two apps. See the [guide](CREATIVE.md#english-guide) and [data credits](iaea/creative/data/SOURCES.md) for the scope of the models and the licenses of the individual tables.
+
+## 標準モード
 
 高度、速度、機体質量、主翼形状を変えて、定常水平飛行に必要な推力を比較するツールです。ブラウザではインストール不要です。Python版は標準ライブラリだけで動きます。
 
@@ -22,7 +34,11 @@
 Install the versioned wheel or run `python -m pip install .` from a checkout. The import name and command are both `iaea`.
 
 ```sh
-python -m pip install https://github.com/muratataturo/IAEA/releases/download/v1.0.0/iaea_aero-1.0.0-py3-none-any.whl
+python -m pip install https://github.com/muratataturo/IAEA/releases/download/v1.1.0/iaea_aero-1.1.0-py3-none-any.whl
+python -m iaea.creative --find "Cessna 172"
+python -m iaea.creative --papers "box wing"
+python -m iaea.creative box --explore table6 --batch box.csv
+python -m iaea.creative evlift --set minutes=4 --save design.json
 iaea atmosphere 0 500 10668 86000 --format csv
 iaea cruise --mach 0.75 --mass-kg 64000
 iaea sweep --vary altitude_m --samples 101 --format csv > altitude.csv
@@ -40,9 +56,9 @@ best = evaluate(replace(case, mach=result.min_drag_mach))
 rows = [point.row() for point in sweep(case, "mach", 51)]
 ```
 
-The CLI emits a JSON array by default. CSV and JSON use the same flat SI column names. A browser comparison exports the current point first and the pinned point second. The chart CSV samples the selected axis. When comparing, its extra `pinned_required_thrust_n` column follows the pinned case along the same axis.
+The standard CLI emits a JSON array by default. CSV and JSON use the same flat SI column names. A browser comparison exports the current point first and the pinned point second. The chart CSV samples the selected axis. When comparing, its extra `pinned_required_thrust_n` column follows the pinned case along the same axis.
 
-## モデルと適用範囲
+## 標準モードのモデルと適用範囲
 
 **概念設計・学習用の試算です。実機の飛行計画、運航判断、安全性評価には使用できません。**
 
@@ -87,4 +103,4 @@ Use Node.js 24 for the web project. The build generates constants from Python an
 
 The source checkout retains `physics.Physics`, the design-variable groups and CSV accessors. **Altitude is now always in metres** unless you request `Physics(10.668, unit="km")`. The editor `data_driven.py` requires an explicit directory and both record names. Use a copy of `DataBase`. The legacy Sphinx sources, sketches and prototypes remain under [legacy](legacy) and [PlotTest](PlotTest). The [2020 tree](https://github.com/muratataturo/IAEA/tree/2cf3ad4feed4ced0256f3f04ceb899ee12fa53a3) preserves the original experiments.
 
-[MIT License](LICENSE) · [Report an issue](https://github.com/muratataturo/IAEA/issues)
+[Original code · MIT](LICENSE) · [Data terms](iaea/creative/data/SOURCES.md) · [Report an issue](https://github.com/muratataturo/IAEA/issues)
