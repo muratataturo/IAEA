@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "iaea-aero"
-version = "1.3.0"
+version = "1.4.0"
 description = "Aircraft performance, 3D nonlinear FEM, low-Re CFD, heat transfer and battery sizing"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -15,9 +15,11 @@ dependencies = []
 
 [project.optional-dependencies]
 volume = ["wasmtime>=35"]
+euler = ["wasmtime>=35", "numpy>=1.26", "scipy>=1.12"]
+wingbox = ["numpy>=1.26", "scipy>=1.12", "pyfe3d==0.12.3"]
 su2 = ["wasmtime>=35", "numpy>=1.26", "scipy>=1.12", "gmsh>=4.13,<5", "scikit-image>=0.25,<0.27", "manifold3d>=3.4,<4"]
 web = ["pscript==0.8.1", "wasmtime==51.0.0"]
-dev = ["pscript==0.8.1", "wasmtime==51.0.0", "pytest>=8", "ruff>=0.11", "build>=1.2"]
+dev = ["pyfe3d==0.12.3", "pscript==0.8.1", "wasmtime==51.0.0", "numpy>=1.26", "scipy>=1.12", "pytest>=8", "ruff>=0.11", "build>=1.2"]
 
 [project.urls]
 Homepage = "https://muratataturo.github.io/IAEA/"
