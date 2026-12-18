@@ -2,7 +2,7 @@
 
 [**Creative Mode で性能を比較する**](https://muratataturo.github.io/IAEA/?creative=box&lang=ja) · [巡航性能を試す](https://muratataturo.github.io/IAEA/?lang=ja) · [標準大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere) · [English app](https://muratataturo.github.io/IAEA/?lang=en) · [Python release](https://github.com/muratataturo/IAEA/releases/latest)
 
-[**全機3D解析を開く**](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=bwb&plot=pressure) · [SU2の圧力で四面体FEMを解く](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=su2&plot=stress) · [12,288案の結果](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume-data) · [9つの実験](examples/volume/) · [数値解法と検証](VOLUME.md)
+[**全機3D解析を開く**](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=bwb&plot=pressure) · [SU2の圧力で四面体FEMを解く](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=su2&plot=stress) · [12,288案の結果](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume-data) · [NASA CRM 4例](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=crm85m&plot=mach) · [9つの実験](examples/volume/) · [数値解法と検証](VOLUME.md)
 
 [**Examples · Creative Modeで試してほしい5つの設計**](https://muratataturo.github.io/IAEA/examples/?lang=ja) · [設計ファイルと出典](examples/) · [English examples](https://muratataturo.github.io/IAEA/examples/?lang=en)
 
@@ -19,6 +19,12 @@
 [Creative Mode in English](https://muratataturo.github.io/IAEA/?creative=box&lang=en) supports parametric concept studies, comparison, and links between the two apps. See the [guide](CREATIVE.md#english-guide) and [data credits](iaea/creative/data/SOURCES.md) for the scope of the models and the licenses of the individual tables.
 
 ## 全機3D解析
+
+[![NASA CRM の全幅モデルと計算した変形](web/public/crm.jpg)](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=crm85m&plot=mach)
+
+[NASAの研究形状で遷音速の流れを開く](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=crm85m&plot=mach)と、マッハ数・圧力の断面と3D変形を調べられます。SU2で事前計算した4つの圧力分布から、ブラウザが91,474個の四面体で有限変形を解きます。構成を変えた12条件の風洞比較で、Eulerの抗力係数は実験値より約83〜104%高くなりました。[格子感度・風洞比較・再現手順](examples/volume/crm/)を確認してください。
+
+[4例の計算結果とVTK](https://muratataturo.github.io/IAEA/examples/volume/crm-airframe.zip) · [SU2の流体格子と生データ](https://github.com/muratataturo/IAEA/releases/download/v1.3.0/su2-fitted-1.3.0.zip) · [全設計の低Re CFDと3D FEMの集計](https://github.com/muratataturo/IAEA/releases/download/v1.3.0/aircraft-3d-1.3.0.zip)
 
 [翼胴一体機](https://muratataturo.github.io/IAEA/?creative=bwb&show=volume&case=bwb&lang=ja&plot=pressure)では、圧力・流線・速度断面を確認し、格子分割や迎角を変えて、圧力で生じる変位と応力を比較できます。ほかにも[ボックス翼の除荷](https://muratataturo.github.io/IAEA/?creative=box&show=volume&case=plastic&lang=ja)、[発熱による機体の変形](https://muratataturo.github.io/IAEA/?creative=evlift&show=volume&case=heat&lang=ja)、[STLの読み込み](https://muratataturo.github.io/IAEA/?creative=bwb&show=volume&case=stl&lang=ja)を試せます。
 
@@ -58,7 +64,8 @@ Creative Mode の **解析** から、[熱解析と熱応力](https://muratatatu
 Install the versioned wheel or run `python -m pip install .` from a checkout. The import name and command are both `iaea`.
 
 ```sh
-python -m pip install https://github.com/muratataturo/IAEA/releases/download/v1.2.0/iaea_aero-1.2.0-py3-none-any.whl
+python -m pip install "iaea-aero[volume] @ https://github.com/muratataturo/IAEA/releases/download/v1.3.0/iaea_aero-1.3.0-py3-none-any.whl"
+python -m iaea.creative.volume bwb --mode coupled --grid 24 --vtk airframe
 python -m iaea.creative.engineering evlift --fixed-kg 2700 --save engineering.json --csv histories.csv
 python -m iaea.creative --find "Cessna 172"
 python -m iaea.creative --papers "box wing"
