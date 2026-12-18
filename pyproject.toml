@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "iaea-aero"
-version = "1.4.0"
+version = "1.5.0"
 description = "Aircraft performance, 3D nonlinear FEM, low-Re CFD, heat transfer and battery sizing"
 readme = "README.md"
 requires-python = ">=3.11"
