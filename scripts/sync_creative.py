@@ -40,6 +40,8 @@ def main():
         ("scripts/verify_cycle.py", "scripts/verify_cycle.py"),
         ("scripts/benchmark_relief.py", "scripts/benchmark_relief.py"),
         ("scripts/verify_relief.py", "scripts/verify_relief.py"),
+        ("scripts/benchmark_equilibrium.py", "scripts/benchmark_equilibrium.py"),
+        ("scripts/verify_equilibrium.py", "scripts/verify_equilibrium.py"),
         ("tests/test_relief.py", "tests/test_relief.py"),
         ("web/tests/relief.spec.ts", "web/tests/relief.spec.ts"),
         ("tests/test_crossflow.py", "tests/test_crossflow.py"),
