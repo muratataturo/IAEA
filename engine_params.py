@@ -1,40 +1,14 @@
-import pandas as pd
+"""Legacy engine attribute access without pandas or logging side effects."""
+
+from iaea import lookup
+from iaea.catalog import DATA
 
 
-class EngineParams(object):
-    """
-    --Attributes--
-
-        engine name:
-           type(string)
-
-        engine database path:
-           type(string), path of aircraft database path
-
-    """
-
+class EngineParams:
     def __init__(self, engine_name):
-
         self.engine_name = engine_name
-
-        self.engine_database_path = "./DataBase/engine.csv"
-
-        df = pd.read_csv(self.engine_database_path, index_col=0)
-
-        print(df.columns)  # extract columns
-        print(df.loc[self.engine_name].values)  # extract numpy array from database
+        self.engine_database_path = str(DATA / "engine.csv")
+        self.setting()
 
     def setting(self):
-        """
-
-        :return: None
-        """
-        pass
-
-
-
-
-if __name__ == '__main__':
-
-    engine_name = "CFM56"
-    ep = EngineParams(engine_name)
+        self.__dict__.update(lookup("engine", self.engine_name))

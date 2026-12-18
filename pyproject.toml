@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iaea-aero"
+version = "1.0.0"
+description = "Standard atmosphere and conceptual aircraft cruise performance analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "muratataturo"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.11", "build>=1.2"]
+
+[project.urls]
+Homepage = "https://muratataturo.github.io/IAEA/"
+Repository = "https://github.com/muratataturo/IAEA"
+
+[project.scripts]
+iaea = "iaea.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["iaea"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"DataBase" = "iaea/data"
+
+[tool.hatch.build.targets.sdist]
+include = ["/iaea", "/DataBase", "/tests", "/README.md", "/LICENSE", "/pyproject.toml", "/physics.py", "/aircraft_params.py", "/engine_params.py", "/design_variables_controller.py", "/data_driven.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["legacy", "PlotTest"]

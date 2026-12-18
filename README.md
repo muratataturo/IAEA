@@ -1,38 +1,90 @@
-# IAEA
+# IAEA · Cruise Performance Lab
 
-## Summary
- This library is the assisted tool for the development of aircraft and propulsive system.
- 
- You can do the followings.
- - Computation for aircraft and propulsive system's performance
- - Computation for aircraft and propulsive system's physical values
- - Simultaneously optimization of aircraft and propulsive system
- - Visualize the computational results
- - Speeding Up and Simplification to the performance module by machine learning
- - Simulate aircraft in the environment and conduct the learning for autonomous driving or optimal path planning
- 
+[**巡航性能を試す**](https://muratataturo.github.io/IAEA/?lang=ja) · [標準大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere) · [English app](https://muratataturo.github.io/IAEA/?lang=en) · [Python release](https://github.com/muratataturo/IAEA/releases/latest)
 
-## Installation
+高度、速度、機体質量、主翼形状を変えて、定常水平飛行に必要な推力を比較するツールです。ブラウザではインストール不要です。Python版は標準ライブラリだけで動きます。
 
-- python3.7
-- numpy
-- matplotlib
-- pandas
+[![IAEAの巡航画面。高度10,668 m、マッハ0.82で必要推力を試算](web/public/preview.jpg)](https://muratataturo.github.io/IAEA/)
 
-## Tips
- There are mainly three usages in this library.
- 
-**1.** **Visualize the aircraft or propulsive system from given design variables**
----
+## 最初の実験
 
-'''python:hello.py
-print(hello)
-'''
+1. [巡航性能](https://muratataturo.github.io/IAEA/?lang=ja)で「現在の条件を固定して比較」を押します。
+2. マッハ数を 0.820 から 0.750 に下げます。真対気速度と必要推力の変化を確認できます。
+3. グラフをクリックするか、矢印キーで条件を変えます。「この値を使う」は現在の高度でモデル上の抗力が最小になるマッハ数を選びます。
+4. 比較表とグラフを確認し、CSVやJSONを書き出します。共有ボタンで、固定した条件を含むURLをコピーできます。
 
-**2.** **Optimize the shape and performance to aircraft or propulsive system**
----
+[高度だけを変えた比較例](https://muratataturo.github.io/IAEA/?lang=ja&axis=altitude_m&altitude_m=9500&base_mach=0.82&base_altitude_m=10668) · [高度500 mの大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere&alt=500)
 
-'python3 optimize.py --args'
+「主翼」から [AircraftPlot](https://muratataturo.github.io/AircraftPlot/) を開けます。対応範囲では、翼幅と翼面積から翼根弦長を求め、台形翼として近似表示します。3D側からも翼幅と翼面積を渡せます。計算とエクスポートは端末上で行います。共有URLには入力値が含まれます。
 
-**3.** **Conduct the exploration and acquisition of policy for driving or flying**
----
+## Python 3.11+
+
+Install the versioned wheel or run `python -m pip install .` from a checkout. The import name and command are both `iaea`.
+
+```sh
+python -m pip install https://github.com/muratataturo/IAEA/releases/download/v1.0.0/iaea_aero-1.0.0-py3-none-any.whl
+iaea atmosphere 0 500 10668 86000 --format csv
+iaea cruise --mach 0.75 --mass-kg 64000
+iaea sweep --vary altitude_m --samples 101 --format csv > altitude.csv
+```
+
+```python
+from dataclasses import replace
+from iaea import Cruise, atmosphere, evaluate, sweep
+
+case = Cruise.from_catalog("A320", "CFM56")
+result = evaluate(case)
+print(round(result.required_thrust_n / 1000, 2))  # 39.28 kN
+print(atmosphere(500).pressure_pa)  # about 95,461 Pa
+best = evaluate(replace(case, mach=result.min_drag_mach))
+rows = [point.row() for point in sweep(case, "mach", 51)]
+```
+
+The CLI emits a JSON array by default. CSV and JSON use the same flat SI column names. A browser comparison exports the current point first and the pinned point second. The chart CSV samples the selected axis. When comparing, its extra `pinned_required_thrust_n` column follows the pinned case along the same axis.
+
+## モデルと適用範囲
+
+**概念設計・学習用の試算です。実機の飛行計画、運航判断、安全性評価には使用できません。**
+
+| 計算 | 範囲と仮定 |
+| --- | --- |
+| 標準大気 | 幾何高度 0〜86,000 m。ジオポテンシャル高度に変換し、7層の気温変化率で積分。乾燥空気と一定の分子量を仮定 |
+| 巡航 | 高度 0〜15,000 m、マッハ 0.4〜0.9。揚力と重量が釣り合い、必要推力は抗力に等しい |
+| 抗力 | 零揚力抗力と誘導抗力の和。効果を切り分けるため、係数は一定。圧縮性、造波抗力、失速、運用限界は含まない |
+| 推力差 | 1基あたりの固定基準推力 × 基数 − 必要推力。高度・速度に応じたエンジン推力の変化は含まない |
+
+The atmospheric model follows the lower layers of the [U.S. Standard Atmosphere, 1976](https://ntrs.nasa.gov/citations/19770009539) with constant molecular mass, including above 80 km. Sutherland's formula gives dynamic viscosity. The [NASA Glenn drag polar](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-coefficient/) is evaluated with [steady level force balance](https://www.grc.nasa.gov/www/K-12/BGP/smotion.html).
+
+```text
+V = Mach × a                     q = ρ V² / 2
+AR = b² / S                      CL = m g / (q S)
+CD = CD0 + CL² / (π e AR)        D = q S CD
+L/D = m g / D                    ΔT = N Tref − D
+```
+
+The minimum-drag Mach equates the two drag terms and is clipped to the study interval. It does not optimize range, fuel, cost or operational speed. See [input bounds](iaea/cruise.py).
+
+The [aircraft](DataBase/aircraft.csv) and [engine](DataBase/engine.csv) tables are historical examples from this repository. The repeated A321/A322 and CFM56-A/B entries contain duplicate values. The app uses the A320 and CFM56 rows, assumes 64,000 kg, two engines, CD0 = 0.020 and e = 0.82, and derives AR from span and area. The illustration was rendered by [AircraftPlot](https://github.com/muratataturo/AircraftPlot). It stays fixed while numerical inputs change.
+
+## Development
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install '.[dev]'
+python -m pytest
+ruff check .
+python -m build
+cd web
+npm ci --ignore-scripts
+npm run build
+npx playwright install chromium --only-shell
+npm test
+npm run dev
+```
+
+Use Node.js 24 for the web project. The build generates constants from Python and the source CSVs. Browser tests compare exports to independently evaluated Python fixtures, including sea level and the top of the cruise domain. The [workflow](.github/workflows/ci.yml) publishes only `web/dist` after Python and browser checks pass on `master`.
+
+The source checkout retains `physics.Physics`, the design-variable groups and CSV accessors. **Altitude is now always in metres** unless you request `Physics(10.668, unit="km")`. The editor `data_driven.py` requires an explicit directory and both record names. Use a copy of `DataBase`. The legacy Sphinx sources, sketches and prototypes remain under [legacy](legacy) and [PlotTest](PlotTest). The [2020 tree](https://github.com/muratataturo/IAEA/tree/2cf3ad4feed4ced0256f3f04ceb899ee12fa53a3) preserves the original experiments.
+
+[MIT License](LICENSE) · [Report an issue](https://github.com/muratataturo/IAEA/issues)
