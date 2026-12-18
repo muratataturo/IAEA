@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "iaea-aero"
-version = "1.1.0"
-description = "Standard atmosphere and conceptual aircraft cruise performance analysis"
+version = "1.2.0"
+description = "Aircraft performance, thermal and beam analysis, plasticity and battery sizing"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT AND Apache-2.0 AND CC-BY-SA-4.0 AND GPL-3.0-only"
@@ -31,7 +31,7 @@ packages = ["iaea"]
 "DataBase" = "iaea/data"
 
 [tool.hatch.build.targets.sdist]
-include = ["/iaea", "/scripts", "/examples", "/DataBase", "/tests", "/README.md", "/CREATIVE.md", "/LICENSE", "/pyproject.toml", "/physics.py", "/aircraft_params.py", "/engine_params.py", "/design_variables_controller.py", "/data_driven.py"]
+include = ["/iaea", "/scripts", "/examples", "/DataBase", "/tests", "/README.md", "/CREATIVE.md", "/ENGINEERING.md", "/LICENSE", "/pyproject.toml", "/physics.py", "/aircraft_params.py", "/engine_params.py", "/design_variables_controller.py", "/data_driven.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

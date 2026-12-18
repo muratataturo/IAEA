@@ -4,6 +4,8 @@
 
 [**Examples · Creative Modeで試してほしい5つの設計**](https://muratataturo.github.io/IAEA/examples/?lang=ja) · [設計ファイルと出典](examples/) · [English examples](https://muratataturo.github.io/IAEA/examples/?lang=en)
 
+[**工学解析を開く**](https://muratataturo.github.io/IAEA/?creative=evlift&lang=ja&show=engineering&module=battery&preset=evlift) · [4案の構造比較](https://muratataturo.github.io/IAEA/?creative=box&show=engineering&module=structure&compare=table6&lang=ja) · [5機の解析手順](examples/engineering/) · [計算方法・Python API](ENGINEERING.md) · [全12,288案の工学解析ZIP](https://github.com/muratataturo/IAEA/releases/download/v1.2.0/aircraft-engineering-1.2.0.zip)
+
 [機体データ一覧](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=data) · [文献検索](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=papers) · [使い方と計算式](CREATIVE.md) · [全件の設計・試算](https://github.com/muratataturo/IAEA/releases/download/v1.1.0/aircraft-atlas-1.1.0.zip) · [全件の3Dモデル](https://github.com/muratataturo/AircraftPlot/releases/download/v1.1.0/aircraft-models-1.1.0.zip)
 
 [![ボックス翼を編集し、翼構造質量と巡航性能を比較する画面](web/public/creative.jpg)](https://muratataturo.github.io/IAEA/?creative=box&lang=ja)
@@ -13,6 +15,14 @@
 公開諸元12,242件、研究例18件、基本形状28件を収録。資料の重複、派生型、試作・計画機を含みます。文献索引の1,304件はDOIと書誌情報で、数値を検討した研究例は別に用意しています。実機の完全な再現、製造、運航、安全判断には使えません。
 
 [Creative Mode in English](https://muratataturo.github.io/IAEA/?creative=box&lang=en) supports parametric concept studies, comparison, and links between the two apps. See the [guide](CREATIVE.md#english-guide) and [data credits](iaea/creative/data/SOURCES.md) for the scope of the models and the licenses of the individual tables.
+
+## 工学解析
+
+Creative Mode の **解析** から、[熱解析と熱応力](https://muratataturo.github.io/IAEA/?creative=solar&show=engineering&module=thermal&preset=solar&lang=ja)、[翼の構造解析](https://muratataturo.github.io/IAEA/?creative=bwb&show=engineering&module=structure&preset=bwb&lang=ja)、[弾塑性と除荷](https://muratataturo.github.io/IAEA/?creative=box&show=engineering&module=plasticity&preset=box&lang=ja)、[電池最適化と質量反復](https://muratataturo.github.io/IAEA/?creative=evlift&show=engineering&module=battery&preset=evlift&lang=ja) を試せます。材料・熱・電池の初期値は仮定です。条件を固定して比較し、解析JSONと系列CSVを保存できます。
+
+[![太陽電池機の発熱部と外装を時間別に比較する](web/public/engineering.jpg)](https://muratataturo.github.io/IAEA/?creative=solar&show=engineering&module=thermal&preset=solar&lang=ja)
+
+[Engineering guide](ENGINEERING.md#english-guide) · [Download five worked studies and 600 wing variants](https://muratataturo.github.io/IAEA/examples/engineering/engineering-examples.zip)
 
 ## 標準モード
 
@@ -36,7 +46,8 @@
 Install the versioned wheel or run `python -m pip install .` from a checkout. The import name and command are both `iaea`.
 
 ```sh
-python -m pip install https://github.com/muratataturo/IAEA/releases/download/v1.1.0/iaea_aero-1.1.0-py3-none-any.whl
+python -m pip install https://github.com/muratataturo/IAEA/releases/download/v1.2.0/iaea_aero-1.2.0-py3-none-any.whl
+python -m iaea.creative.engineering evlift --fixed-kg 2700 --save engineering.json --csv histories.csv
 python -m iaea.creative --find "Cessna 172"
 python -m iaea.creative --papers "box wing"
 python -m iaea.creative box --explore table6 --batch box.csv
