@@ -2,6 +2,8 @@
 
 [**Creative Mode で性能を比較する**](https://muratataturo.github.io/IAEA/?creative=box&lang=ja) · [巡航性能を試す](https://muratataturo.github.io/IAEA/?lang=ja) · [標準大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere) · [English app](https://muratataturo.github.io/IAEA/?lang=en) · [Python release](https://github.com/muratataturo/IAEA/releases/latest)
 
+[**NASAの2風洞と全幅3D CFDを比較**](https://muratataturo.github.io/IAEA/examples/?study=pressure&tunnel=ntf&level=131&point=2&match=lift&eta=0.603&lang=ja) · [209測点から差が最大の場所を開く](https://muratataturo.github.io/IAEA/examples/?study=pressure&tunnel=ames&level=131&point=2&match=lift&eta=0.502&tap=128&side=upper&lang=ja) · [圧力を積分して荷重を調べる](https://muratataturo.github.io/IAEA/examples/?study=pressure&tunnel=ntf&level=131&point=2&match=lift&eta=0.502&tap=127&side=upper&strips=1&lang=ja) · [出典・再現手順](examples/volume/prisms/pressure/)
+
 [**電池の配置と熱応力を比較**](https://muratataturo.github.io/IAEA/examples/?study=placement&run=x57-24&pos=0&field=stress&gain=20&lang=ja) · [距離と搭載範囲を変えて解く](https://muratataturo.github.io/IAEA/examples/?study=placement&run=long-24&mode=live&lang=ja) · [配置10条件の再現手順](examples/volume/placement/)
 
 [**重さを支える迎角と外板応力を3格子で比較**](https://muratataturo.github.io/IAEA/examples/?study=balance&run=box-32&field=membrane&gain=20&compare=1&lang=ja) · [電動機の変形](https://muratataturo.github.io/IAEA/examples/?study=balance&run=evlift-32&field=movement&compare=1&lang=ja) · [条件を変えて再計算](examples/volume/balance/)
@@ -32,7 +34,7 @@
 
 [ボックス翼の600案](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=explore)から始めます。翼幅と揚抗比の条件を入れた[4案の比較](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=explore&cap=24.05&goal=15)や、[電動垂直離着陸機のホバーと巡航](https://muratataturo.github.io/IAEA/?creative=evlift&lang=ja&show=performance)も試せます。標準の巡航画面から「この条件で自由設計」を押すと入力値と固定した比較条件を引き継ぎます。
 
-公開諸元12,242件、研究例18件、基本形状28件を収録。資料の重複、派生型、試作・計画機を含みます。文献と研究例の索引は重複を除いて1,324件です。[解析に使った資料から該当する例を開く](https://muratataturo.github.io/IAEA/?creative=box&show=papers&analyses=1&lang=ja)と、実測値との比較やモデルへの入力条件を確認できます。実機の完全な再現、製造、運航、安全判断には使えません。
+公開諸元12,242件、研究例18件、基本形状28件を収録。資料の重複、派生型、試作・計画機を含みます。文献と研究例の索引は重複を除いて1,327件です。[解析に使った資料から該当する例を開く](https://muratataturo.github.io/IAEA/?creative=box&show=papers&analyses=1&lang=ja)と、実測値との比較やモデルへの入力条件を確認できます。実機の完全な再現、製造、運航、安全判断には使えません。
 
 [Creative Mode in English](https://muratataturo.github.io/IAEA/?creative=box&lang=en) supports parametric concept studies, comparison, and links between the two apps. See the [guide](CREATIVE.md#english-guide) and [data credits](iaea/creative/data/SOURCES.md) for the scope of the models and the licenses of the individual tables.
 
