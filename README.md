@@ -2,6 +2,8 @@
 
 [**Creative Mode で性能を比較する**](https://muratataturo.github.io/IAEA/?creative=box&lang=ja) · [巡航性能を試す](https://muratataturo.github.io/IAEA/?lang=ja) · [標準大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere) · [English app](https://muratataturo.github.io/IAEA/?lang=en) · [Python release](https://github.com/muratataturo/IAEA/releases/latest)
 
+[**重さを支える迎角と外板応力を3格子で比較**](https://muratataturo.github.io/IAEA/examples/?study=balance&run=box-32&field=membrane&gain=20&compare=1&lang=ja) · [電動機の変形](https://muratataturo.github.io/IAEA/examples/?study=balance&run=evlift-32&field=movement&compare=1&lang=ja) · [条件を変えて再計算](examples/volume/balance/)
+
 [**風洞の3D計測と翼の変形を比較**](https://muratataturo.github.io/IAEA/examples/?study=s10&lang=ja&s10=wind&chart=markers&trial=a10-v60&marker=26) · [実測の振動を再生](https://muratataturo.github.io/IAEA/examples/?study=s10&lang=ja&s10=motion) · [フラッターの開始点](https://muratataturo.github.io/IAEA/examples/?study=s10&lang=ja&s10=onset&flutter=4035) · [制約から桁を選ぶ](https://muratataturo.github.io/IAEA/examples/?study=s10&lang=ja&s10=design&bend=55&hz=4.3&stress=400&decay=1&spar=2.4) · [S10の再現手順](examples/s10/)
 
 [**自分の設計を3D CFDから熱・非線形FEMまで解く**](https://muratataturo.github.io/IAEA/examples/?study=wake&wake=live&cell=standard&n=8&lang=ja) · [機体の周囲を流れる空気を3Dで見る](https://muratataturo.github.io/IAEA/examples/?study=wake&slice=three&air=1&station=0.5&x=0.35&y=0.35&lang=ja) · [論文との比較](https://muratataturo.github.io/IAEA/examples/?study=wake&wake=profiles&lang=ja) · [設計例と計算法](examples/wake/)
