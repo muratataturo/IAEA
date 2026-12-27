@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "iaea-aero"
-version = "1.10.0"
+version = "1.11.0"
 description = "Aircraft performance, full-span CFD, nonlinear FEM, transient heat and battery sizing"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,6 +16,7 @@ dependencies = []
 [project.optional-dependencies]
 volume = ["wasmtime>=35"]
 rans = ["wasmtime>=35", "numpy>=1.26", "scipy>=1.12"]
+wake = ["wasmtime>=35", "numpy>=1.26", "scipy>=1.12"]
 euler = ["wasmtime>=35", "numpy>=1.26", "scipy>=1.12"]
 wingbox = ["numpy>=1.26", "scipy>=1.12", "pyfe3d==0.12.3"]
 flutter = ["numpy>=1.26", "scipy>=1.12", "pyfe3d==0.12.3", "PanelAero==2025.8"]

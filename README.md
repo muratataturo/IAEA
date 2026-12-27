@@ -2,6 +2,8 @@
 
 [**Creative Mode で性能を比較する**](https://muratataturo.github.io/IAEA/?creative=box&lang=ja) · [巡航性能を試す](https://muratataturo.github.io/IAEA/?lang=ja) · [標準大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere) · [English app](https://muratataturo.github.io/IAEA/?lang=en) · [Python release](https://github.com/muratataturo/IAEA/releases/latest)
 
+[**自分の設計を3D CFDから熱・非線形FEMまで解く**](https://muratataturo.github.io/IAEA/examples/?study=wake&wake=live&cell=standard&n=8&lang=ja) · [機体の周囲を流れる空気を3Dで見る](https://muratataturo.github.io/IAEA/examples/?study=wake&slice=three&air=1&station=0.5&x=0.35&y=0.35&lang=ja) · [論文との比較](https://muratataturo.github.io/IAEA/examples/?study=wake&wake=profiles&lang=ja) · [設計例と計算法](examples/wake/)
+
 [**13機のホバリングを公表値と比較**](https://muratataturo.github.io/IAEA/examples/?study=rotor&lang=ja) · [3D熱解析で電池を再選定](https://muratataturo.github.io/IAEA/examples/?study=rotor&design=w79963777&rotor=battery&cell=standard&lang=ja) · [入力・出典・再現手順](examples/rotor/)
 
 [**板厚と質量を変えて主翼のフラッター境界を解く**](https://muratataturo.github.io/IAEA/examples/?lang=ja&study=flutter) · [振動の増幅と減衰](https://muratataturo.github.io/IAEA/examples/?lang=ja&study=flutter&wing=sweep&branch=2&point=134) · [全機の過渡応答と電池の配置](https://muratataturo.github.io/IAEA/examples/?lang=ja&study=pulse) · [再現方法・Python](examples/volume/flutter/)
