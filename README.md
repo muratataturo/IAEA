@@ -1,6 +1,37 @@
 # IAEA · Cruise Performance Lab
 
+巡航性能を試算し、同じ機体を使って形状・荷重・電池の条件を比較できます。
+
 [**Creative Mode で性能を比較する**](https://muratataturo.github.io/IAEA/?creative=box&lang=ja) · [巡航性能を試す](https://muratataturo.github.io/IAEA/?lang=ja) · [標準大気](https://muratataturo.github.io/IAEA/?lang=ja&view=atmosphere) · [English app](https://muratataturo.github.io/IAEA/?lang=en) · [Python release](https://github.com/muratataturo/IAEA/releases/latest)
+
+[**Examples · Creative Modeで試してほしい5つの設計**](https://muratataturo.github.io/IAEA/examples/?lang=ja) · [設計ファイルと出典](examples/) · [English examples](https://muratataturo.github.io/IAEA/examples/?lang=en)
+
+[![ボックス翼を編集し、翼構造質量と巡航性能を比較する画面](web/public/creative.jpg)](https://muratataturo.github.io/IAEA/?creative=box&lang=ja)
+
+## 目的から選ぶ
+
+| 試したいこと | 開く例 | 見るところ |
+| --- | --- | --- |
+| 流れと変形を見る | [翼胴一体機の全幅CFDとFEM](https://muratataturo.github.io/IAEA/examples/?study=prisms&lang=ja&run=sa-bwb24) | 圧力、壁面せん断、変位 |
+| メッシュの影響を確かめる | [箱翼の変位差](https://muratataturo.github.io/IAEA/examples/?study=airframes&lang=ja&airframe=box24&axis=y&station=13&component=FzN&mesh=refined&view=difference) | 同じ荷重を保って構造だけ8分割 |
+| 除荷後の変形を調べる | [弾塑性解析](https://muratataturo.github.io/IAEA/examples/?study=cycle&lang=ja) | 永久変形、応力、載荷履歴 |
+| 電池の配置を考える | [X-57を参考にした熱解析](https://muratataturo.github.io/IAEA/examples/?study=placement&lang=ja&run=x57-24&pos=0&field=stress&gain=20) | 搭載位置、温度、熱応力 |
+| 実測と比較する | [NASA CRM の風洞試験](https://muratataturo.github.io/IAEA/examples/?study=pressure&lang=ja&tunnel=ntf&level=131&point=2&match=lift&eta=0.603) | 同じ揚力での翼面圧力 |
+
+[**工学解析を開く**](https://muratataturo.github.io/IAEA/?creative=evlift&lang=ja&show=engineering&module=battery&preset=evlift) · [4案の構造比較](https://muratataturo.github.io/IAEA/?creative=box&show=engineering&module=structure&compare=table6&lang=ja) · [5機の解析手順](examples/engineering/) · [計算方法・Python API](ENGINEERING.md) · [全12,288案の工学解析ZIP](https://github.com/muratataturo/IAEA/releases/download/v1.2.0/aircraft-engineering-1.2.0.zip)
+
+[機体データ一覧](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=data) · [文献検索](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=papers) · [使い方と計算式](CREATIVE.md) · [全件の設計・試算](https://github.com/muratataturo/IAEA/releases/download/v1.1.0/aircraft-atlas-1.1.0.zip) · [全件の3Dモデル](https://github.com/muratataturo/AircraftPlot/releases/download/v1.1.0/aircraft-models-1.1.0.zip)
+
+[ボックス翼の600案](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=explore)から始めます。翼幅と揚抗比の条件を入れた[4案の比較](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=explore&cap=24.05&goal=15)や、[電動垂直離着陸機のホバーと巡航](https://muratataturo.github.io/IAEA/?creative=evlift&lang=ja&show=performance)も試せます。標準の巡航画面から「この条件で自由設計」を押すと入力値と固定した比較条件を引き継ぎます。
+
+公開諸元12,242件、研究例18件、基本形状28件を収録。資料の重複、派生型、試作・計画機を含みます。文献と研究例の索引は重複を除いて1,329件です。[解析に使った資料から該当する例を開く](https://muratataturo.github.io/IAEA/?creative=box&show=papers&analyses=1&lang=ja)と、実測値との比較やモデルへの入力条件を確認できます。実機の完全な再現、製造、運航、安全判断には使えません。
+
+[Creative Mode in English](https://muratataturo.github.io/IAEA/?creative=box&lang=en) supports parametric concept studies, comparison, and links between the two apps. See the [guide](CREATIVE.md#english-guide) and [data credits](iaea/creative/data/SOURCES.md) for the scope of the models and the licenses of the individual tables.
+
+<details>
+<summary>全機のCFD・FEM、電動機、振動、風洞比較の詳細リンク</summary>
+
+[**構造メッシュを細かくして変位分布を比べる**](https://muratataturo.github.io/IAEA/examples/?study=airframes&airframe=box24&axis=y&station=13&component=FzN&lang=ja&mesh=refined&view=difference) · [8分割して解き直す](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=volume&case=sa-box24&plot=movement&order=10&mesh=refined) · [8条件・218断面の検証](examples/volume/prisms/refined/)
 
 [**尾翼・主翼・胴体を切って荷重を調べる**](https://muratataturo.github.io/IAEA/examples/?study=airframes&airframe=fin&axis=z&station=29&lang=ja) · [箱翼の10節点FEMを実行](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=volume&case=sa-box24&plot=movement&order=10) · [11条件・302断面の検証](examples/volume/prisms/airframes/)
 
@@ -28,19 +59,7 @@
 
 [**全機3D解析を開く**](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=bwb&plot=pressure) · [SU2の圧力で四面体FEMを解く](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=su2&plot=stress) · [12,288案の結果](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume-data) · [NASA CRM 4例](https://muratataturo.github.io/IAEA/?creative=bwb&lang=ja&show=volume&case=crm85m&plot=mach) · [10件の実験](examples/volume/) · [数値解法と検証](VOLUME.md)
 
-[**Examples · Creative Modeで試してほしい5つの設計**](https://muratataturo.github.io/IAEA/examples/?lang=ja) · [設計ファイルと出典](examples/) · [English examples](https://muratataturo.github.io/IAEA/examples/?lang=en)
-
-[**工学解析を開く**](https://muratataturo.github.io/IAEA/?creative=evlift&lang=ja&show=engineering&module=battery&preset=evlift) · [4案の構造比較](https://muratataturo.github.io/IAEA/?creative=box&show=engineering&module=structure&compare=table6&lang=ja) · [5機の解析手順](examples/engineering/) · [計算方法・Python API](ENGINEERING.md) · [全12,288案の工学解析ZIP](https://github.com/muratataturo/IAEA/releases/download/v1.2.0/aircraft-engineering-1.2.0.zip)
-
-[機体データ一覧](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=data) · [文献検索](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=papers) · [使い方と計算式](CREATIVE.md) · [全件の設計・試算](https://github.com/muratataturo/IAEA/releases/download/v1.1.0/aircraft-atlas-1.1.0.zip) · [全件の3Dモデル](https://github.com/muratataturo/AircraftPlot/releases/download/v1.1.0/aircraft-models-1.1.0.zip)
-
-[![ボックス翼を編集し、翼構造質量と巡航性能を比較する画面](web/public/creative.jpg)](https://muratataturo.github.io/IAEA/?creative=box&lang=ja)
-
-[ボックス翼の600案](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=explore)から始めます。翼幅と揚抗比の条件を入れた[4案の比較](https://muratataturo.github.io/IAEA/?creative=box&lang=ja&show=explore&cap=24.05&goal=15)や、[電動垂直離着陸機のホバーと巡航](https://muratataturo.github.io/IAEA/?creative=evlift&lang=ja&show=performance)も試せます。標準の巡航画面から「この条件で自由設計」を押すと入力値と固定した比較条件を引き継ぎます。
-
-公開諸元12,242件、研究例18件、基本形状28件を収録。資料の重複、派生型、試作・計画機を含みます。文献と研究例の索引は重複を除いて1,329件です。[解析に使った資料から該当する例を開く](https://muratataturo.github.io/IAEA/?creative=box&show=papers&analyses=1&lang=ja)と、実測値との比較やモデルへの入力条件を確認できます。実機の完全な再現、製造、運航、安全判断には使えません。
-
-[Creative Mode in English](https://muratataturo.github.io/IAEA/?creative=box&lang=en) supports parametric concept studies, comparison, and links between the two apps. See the [guide](CREATIVE.md#english-guide) and [data credits](iaea/creative/data/SOURCES.md) for the scope of the models and the licenses of the individual tables.
+</details>
 
 ## 全機3D解析
 
@@ -132,7 +151,7 @@ Creative Mode の **解析** から、[熱解析と熱応力](https://muratatatu
 Install the versioned wheel or run `python -m pip install .` from a checkout. The import name and command are both `iaea`.
 
 ```sh
-python -m pip install "iaea-aero[rans] @ https://github.com/muratataturo/IAEA/releases/download/v1.9.0/iaea_aero-1.9.0-py3-none-any.whl"
+python -m pip install "iaea-aero[rans] @ https://github.com/muratataturo/IAEA/releases/download/v1.18.0/iaea_aero-1.18.0-py3-none-any.whl"
 python -m iaea.creative.volume bwb --mode coupled --grid 24 --vtk airframe
 python -m iaea.creative.volume.hybrid cruise --id evlift evlift.zip > power.json
 python -m iaea.creative.volume.hybrid transient evlift.zip flight --power power.json
